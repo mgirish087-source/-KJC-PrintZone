@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>KJC Print Zone Login</title>
+  <link rel="stylesheet" href="admin.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;600&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- Alert Message Box -->
+  <div id="alertMessage" class="alert-box">
+    <span id="alertText"></span>
+    <span class="close-btn" onclick="hideAlertMessage()">&times;</span>
+  </div>
+
+  <div class="container">
+    <div class="left-panel">
+      <img src="6b2ec50d78b6ed2c46860925950a9e18331d8e95.png" alt="Illustration" />
+    </div>
+    <div class="right-panel">
+      <h2>Welcome to KJC Print Zone</h2>
+      <form id="loginForm" novalidate>
+        <p class="ep">Email<span class="star">*</span></p>
+        <input type="email" id="email" placeholder="E-mail Address" />
+        <p class="ep">Password<span class="star">*</span></p>
+        <input type="password" id="password" placeholder="Password" />
+        <div class="password-options">
+          <div class="show-password-container">
+            <input type="checkbox" id="showPasswordCheckbox" />
+            <label for="showPasswordCheckbox">Show Password</label>
+          </div>
+          <a href="#" class="forgot-password">Forgot password?</a>
+        </div>
+
+        <button type="submit" id="submitBtn">Sign in</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="admin.js"></script>
+</body>
+</html>

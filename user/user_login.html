@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>KJC PrintZone Login</title>
+  <link rel="stylesheet" href="user_style.css">
+  <script src="user_js.js" defer></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <script src="https://cdn.tailwindcss.com"></script> 
+</head>
+<body class="bg-white min-h-screen">
+
+  <div class="main-container flex flex-col  sm:flex-col md:flex-col lg:flex-row xl:flex-row w-full h-screen  relative">
+
+    
+    <div class="left-section w-full sm:w-full md:w-full lg:w-1/2 xl:w-1/2 flex flex-col justify-center items-center p-6 absolute">
+
+     
+      <i id="backIcon" class="fa-solid fa-circle-arrow-left back-icon absolute top-4 left-4 sm:text-xl md:text-2xl lg:text-2xl xl:text-3xl cursor-pointer" onclick="goBackToEmail()"></i>
+
+      
+      <div class="card max-w-lg" id="emailCard">
+        <div class="form-content">
+          <h2>KJC PrintZone</h2>
+          <p>Log in</p>
+          <label for="register">Email Id</label>
+          <div class="email-wrapper" id="emailWrapper">
+            <input type="text" id="register" oninput="filterEmailInput(this)" maxlength="30">
+            <span class="email-domain">@kristujayanti.com</span>
+          </div>
+          <div class="error-text" id="emailError"></div>
+          <button class="btn" onclick="showOTPCard()">Send OTP</button>
+        </div>
+      </div>
+
+     
+      <div class="card max-w-lg" id="otpCard" style="display: none;">
+        <div class="form-content">
+          <h2>KJC PrintZone</h2>
+          <p>Log in</p>
+          <div class="otp-email" id="otpEmail"></div>
+          <div class="otp-label-timer">
+            <label>Enter OTP</label>
+            <div class="otp-timer" id="otpTimer">00:30</div>
+          </div>
+          <div class="otp-inputs">
+            <input type="text" maxlength="1" oninput="filterOTP(this)" onkeyup="moveToNext(this, 0)">
+            <input type="text" maxlength="1" oninput="filterOTP(this)" onkeyup="moveToNext(this, 1)">
+            <input type="text" maxlength="1" oninput="filterOTP(this)" onkeyup="moveToNext(this, 2)">
+            <input type="text" maxlength="1" oninput="filterOTP(this)" onkeyup="moveToNext(this, 3)">
+            <input type="text" maxlength="1" oninput="filterOTP(this)" onkeyup="moveToNext(this, 4)">
+            <input type="text" maxlength="1" oninput="filterOTP(this)" onkeyup="moveToNext(this, 5)">
+          </div>
+          <div class="error-text" id="otpError"></div>
+          <div class="resend" onclick="resendOTP()">Re-send OTP</div>
+          <button class="btn" onclick="submitOTP()">Submit</button>
+        </div>
+      </div>
+    </div>
+
+    
+    <div class="right-section w-full sm:w-full md:w-full lg:w-1/2 xl:w-1/2 flex justify-center items-center p-4 ">
+      <img class="img-style max-w-full h-auto object-fit" src="user_photo.png" alt="Printer Illustration" />
+    </div>
+  </div>
+
+  
+  <div class="popup success " id="popupSuccess" style="display: none;">
+    OTP has been sent Successfully!
+  </div>
+</body>
+</html>

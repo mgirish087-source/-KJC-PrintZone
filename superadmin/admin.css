@@ -1,0 +1,185 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: "Inter Tight", sans-serif;
+}
+
+body {
+  background-color: #ECEEFF;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+
+.container {
+  display: flex;
+  width: 60vw;
+  height: 88vh;
+  border: 1px solid #9A9A9A;
+  border-radius: 24px;
+  overflow: hidden;
+}
+
+/* img {
+  display: flex;
+  margin: 0 16vw;
+} */
+
+.left-panel {
+  background-color: #212848;
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.left-panel img {
+  max-width: 70vw;
+  height: 80vh;
+  justify-content: center;
+  align-items: center;
+}
+
+.right-panel {
+  flex: 1;
+  background-color: #fff;
+  padding: 40px 30px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.right-panel h2 {
+  margin-bottom: 60px;
+  margin-left: 30px;
+  font-size: 20px;
+  font-weight: 700;
+  color: #000;
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.ep{
+  font-size: 14px;
+  padding-left: 10px;
+}
+
+/* Keep input width consistent */
+input[type="email"],
+input[type="password"],
+input[type="text"] {
+  width: 100%;
+  padding: 15px 30px;
+  border-radius: 25px;
+  border: none;
+  color: #9C9C9C;
+  background-color: #DAEDEA;
+  font-size: 16px;
+  box-sizing: border-box;
+}
+
+input[type="email"] {
+  margin-bottom: 24px;
+}
+
+/* Position Show Password and Forgot Password on same line */
+.password-options {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 8px;
+  margin-bottom: 8px;
+}
+
+.show-password-container {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.forgot-password {
+  color: #007bff;
+  font-size: 14px;
+  text-decoration: none;
+}
+
+.forgot-password:hover {
+  text-decoration: underline;
+}
+
+
+#message.hidden {
+  display: none;
+}
+
+button[type="submit"] {
+  padding: 16px 20px;
+  margin-top: 45px;
+  margin-left: 9vw;
+  width: 10vw;
+  background-color: #121212;
+  color: #fff;
+  border: none;
+  border-radius: 22px;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+button[type="submit"]:hover {
+  background-color: #333;
+}
+.star{
+  color: red;
+}
+/* Alert Box Styling */
+.alert-box {
+  position: fixed;
+  top: -100px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 90%;
+  max-width: 600px;
+  padding: 15px 40px 15px 15px;
+  border-radius: 8px;
+  font-weight: bold;
+  z-index: 9999;
+  text-align: center;
+  display: none;
+  align-items: center;
+  justify-content: space-between;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  opacity: 0;
+  transition: opacity 0.4s ease, top 0.4s ease;
+}
+
+.alert-box.success {
+  background-color: #4CAF50;
+  color: white;
+}
+
+.alert-box.error {
+  background-color: #f44336;
+  color: white;
+}
+
+.alert-box.show {
+  display: flex;
+  opacity: 1;
+  top: 10px;
+}
+
+#alertText {
+  flex: 1;
+  text-align: center;
+}
+.close-btn {
+  font-size: 22px;
+  margin-left: 20px;
+  cursor: pointer;
+}

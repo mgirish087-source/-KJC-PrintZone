@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <title>Dashboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"/>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;600&display=swap" rel="stylesheet" />
+  </head>
+  <body class="bg-[#F6F6F6] overflow-hidden">    
+    <div class="text-right p-4">
+      <i class="fa-regular fa-circle-user text-4xl bg-[#D4E9EB] text-[#1f4e69] rounded-full"></i>
+    </div>
+    <h2 class="ml-4 text-black text-center text-2xl mb-8 font-semibold">WELCOME, Super Admin</h2>
+<div class="flex min-h-screen ">
+      <div id="sidebar" class="h-[500px] w-20 bg-[#1E4B69] rounded-tr-[25px] rounded-br-[25px] border border-[#B0ADAD] shadow-[0px_4px_4px_rgba(0,0,0,0.25)] flex flex-col py-6">
+
+        <div class="text-right mb-8">
+          <button onclick="toggleSidebar()" class="w-8 h-8 rounded-full ml-16 px-2 bg-white text-[#1E4B69] shadow hover:bg-gray-200">
+            <i id="arrowIcon" class="fa-solid fa-arrow-right text-lg"></i>
+          </button>
+        </div>
+
+        <div class="flex flex-col space-y-16 px-2">
+          <div id="Dashboard" class="flex items-center gap-6 text-white cursor-pointer rounded-tr-full rounded-br-full py-2 px-3 transition">
+             <svg xmlns="http://www.w3.org/2000/svg" width="43" height="43" viewBox="0 0 24 24"><path id="dashboardicon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M8.557 2.75H4.682A1.93 1.93 0 0 0 2.75 4.682v3.875a1.94 1.94 0 0 0 1.932 1.942h3.875a1.94 1.94 0 0 0 1.942-1.942V4.682A1.94 1.94 0 0 0 8.557 2.75m10.761 0h-3.875a1.94 1.94 0 0 0-1.942 1.932v3.875a1.943 1.943 0 0 0 1.942 1.942h3.875a1.94 1.94 0 0 0 1.932-1.942V4.682a1.93 1.93 0 0 0-1.932-1.932m0 10.75h-3.875a1.94 1.94 0 0 0-1.942 1.933v3.875a1.94 1.94 0 0 0 1.942 1.942h3.875a1.94 1.94 0 0 0 1.932-1.942v-3.875a1.93 1.93 0 0 0-1.932-1.932M8.557 13.5H4.682a1.943 1.943 0 0 0-1.932 1.943v3.875a1.93 1.93 0 0 0 1.932 1.932h3.875a1.94 1.94 0 0 0 1.942-1.932v-3.875a1.94 1.94 0 0 0-1.942-1.942" class="text-[#9B9B9B] hover:text-white"/></svg>
+            <span  class="sidebar-label hidden text-[#1E4B69] font-medium">Dashboard</span>
+          </div>
+          <div id="Shop" class="flex items-center gap-4 text-white cursor-pointer rounded-tr-full rounded-br-full  py-2 px-3 transition">
+            <i id="shopicon" class="fa-solid fa-store text-4xl text-[#9B9B9B] hover:text-white"></i>
+            <span class="sidebar-label hidden text-[#1E4B69] font-medium">Add Shop</span>
+          </div>
+          <div id="Admin" class="flex items-center gap-4 text-white cursor-pointer rounded-tr-full rounded-br-full  py-2 px-3 transition">
+            <i id="adminicon" class="fa-solid fa-user-plus text-4xl text-[#9B9B9B] hover:text-white"></i>
+            <span class="sidebar-label hidden text-[#1E4B69] font-medium">Add Admin</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex-1 flex flex-col justify-between mt-20 items-center">
+        <div class="flex gap-20">
+
+          <div class="w-[262px] h-[163px] bg-white border border-[#E2E2E2] hover:shadow-[0px_4px_4px_rgba(0,0,0,0.25)] rounded-xl flex flex-col items-center pt-10 text-center relative">
+            <div class="w-[80px] h-[70px] bg-[#2764DE] text-white flex items-center justify-center shadow-[0px_4px_4px_rgba(0,0,0,0.25)] rounded-md text-xl absolute -top-6">
+              <i class="fas fa-store text-5xl"></i>
+            </div>
+            <p class="text-[#BFBFBF] mt-6 text-lg mt-4">Total Shops</p>
+            <!-- <p class="text-black font-bold mt-2 text-lg">5</p> -->
+             <p class="text-black font-bold mt-2 text-lg" id="totalShops">0</p>
+          </div>
+
+          <div class="w-[262px] h-[163px] bg-white border border-[#E2E2E2] hover:shadow-[0px_4px_4px_rgba(0,0,0,0.25)] rounded-xl flex flex-col items-center pt-10 text-center relative">
+            <div class="w-[80px] h-[70px] bg-[#FFAC38] text-white flex items-center justify-center shadow-[0px_4px_4px_rgba(0,0,0,0.25)] rounded-md text-xl absolute -top-6">
+               <svg xmlns="http://www.w3.org/2000/svg" width="54" height="54" viewBox="0 0 24 24"><g class="user-outline"><g fill="currentColor" fill-rule="evenodd" class="Vector" clip-rule="evenodd"><path d="M12 10a3 3 0 1 0 0-6a3 3 0 0 0 0 6m0 2a5 5 0 1 0 0-10a5 5 0 0 0 0 10m-7.361 3.448C5.784 13.93 7.509 13 9.714 13h4.572c2.205 0 3.93.93 5.075 2.448C20.482 16.935 21 18.916 21 21a1 1 0 1 1-2 0c0-1.782-.446-3.3-1.235-4.348C17 15.638 15.867 15 14.285 15h-4.57c-1.582 0-2.715.638-3.48 1.652C5.445 17.7 5 19.218 5 21a1 1 0 1 1-2 0c0-2.084.518-4.065 1.639-5.552"/><path d="M3 21a1 1 0 0 1 1-1h15.962a1 1 0 1 1 0 2H4a1 1 0 0 1-1-1"/></g></g></svg>
+            </div>
+            <p class="text-[#BFBFBF] mt-6 text-lg mt-4">Admin</p>
+<p class="text-black font-bold mt-2 text-lg" id="totalAdmins">0</p>
+          </div>
+
+          <div class="w-[262px] h-[163px] bg-white border border-[#E2E2E2] hover:shadow-[0px_4px_4px_rgba(0,0,0,0.25)] rounded-xl flex flex-col items-center pt-10 text-center relative">
+            <div class="w-[80px] h-[70px] bg-[#56E651] text-white flex items-center justify-center shadow-[0px_4px_4px_rgba(0,0,0,0.25)] rounded-md text-xl absolute -top-6">
+              <i class="fa-solid fa-square-check text-white text-5xl"></i>
+            </div>
+            <p class="text-[#BFBFBF] mt-6 text-lg mt-4">Active Shops</p>
+<p class="text-black font-bold mt-2 text-lg" id="activeShops">0</p>
+          </div>
+        </div>
+      </div>
+    </div>
+<script>
+  window.addEventListener('DOMContentLoaded', async () => {
+  try {
+    const res = await fetch('https://2w7946a5m2.execute-api.ap-south-1.amazonaws.com/printzone/dashboard-status');
+    const data = await res.json();
+
+    const parsedBody = typeof data.body === "string" ? JSON.parse(data.body) : data.body;
+
+    document.querySelector('#totalShops').innerText = parsedBody.total_shops ?? 0;
+    document.querySelector('#activeShops').innerText = parsedBody.active_shops ?? 0;
+    document.querySelector('#totalAdmins').innerText = parsedBody.total_admins ?? 0;
+  } catch (err) {
+    console.error("Error fetching dashboard data:", err);
+  }
+});
+      let isExpanded = false;
+      function toggleSidebar() {
+        const sidebar = document.getElementById('sidebar');
+        const labels = document.querySelectorAll('.sidebar-label');
+        const arrowIcon = document.getElementById('arrowIcon');
+
+        isExpanded = !isExpanded;
+
+        if (isExpanded) {
+          sidebar.classList.remove('w-20');
+          sidebar.classList.add('w-64');
+          Dashboard.classList.add('bg-white');
+          Shop.classList.add('bg-white');
+          Admin.classList.add('bg-white');
+          dashboardicon.classList.remove('hover:text-white');
+          shopicon.classList.remove('hover:text-white');
+          adminicon.classList.remove('hover:text-white');
+          labels.forEach(label => label.classList.remove('hidden'));
+          arrowIcon.classList.remove('fa-arrow-right');
+          arrowIcon.classList.add('fa-arrow-left');
+        } else {
+          sidebar.classList.remove('w-64');
+          sidebar.classList.add('w-20');
+          Dashboard.classList.remove('bg-white');
+          Shop.classList.remove('bg-white');
+          Admin.classList.remove('bg-white');
+          labels.forEach(label => label.classList.add('hidden'));
+          arrowIcon.classList.remove('fa-arrow-left');
+          arrowIcon.classList.add('fa-arrow-right');
+        }
+      }
+    </script>
+  </body>
+</html>

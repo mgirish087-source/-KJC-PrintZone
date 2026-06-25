@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KJC PrintZone Login</title>
+  <link rel="stylesheet" href="user_style.css" />
+  <script src="user_js.js" defer></script>
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+  />
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-white min-h-screen">
+  <div class="main-container flex flex-col lg:flex-row w-full min-h-screen">
+
+    <!-- Left Section -->
+    <div class="left-section w-full lg:w-1/2 flex flex-col justify-center items-center p-4 sm:p-6 md:p-10 relative">
+
+      <!-- Back Icon -->
+      <i id="backIcon" class="fa-solid fa-circle-arrow-left back-icon absolute top-4 left-4 text-xl sm:text-2xl cursor-pointer" onclick="goBackToEmail()"></i>
+
+      <!-- Email Card -->
+      <div class="card w-full sm:max-w-md bg-white shadow-md p-6 sm:p-8 rounded-xl" id="emailCard">
+        <div class="form-content text-center">
+          <h2 class="text-xl sm:text-2xl font-semibold mb-2">KJC PrintZone</h2>
+          <p class="text-sm sm:text-base mb-4">Log in</p>
+          <label for="register" class="block text-left text-sm sm:text-base font-medium mb-1">Email Id</label>
+          <div class="email-wrapper flex items-center border rounded-md overflow-hidden mb-2" id="emailWrapper">
+            <input type="text" id="register" oninput="filterEmailInput(this)" maxlength="30" class="flex-1 px-3 py-2 text-sm sm:text-base outline-none" />
+            <span class="email-domain px-3 py-2 bg-gray-100 text-sm sm:text-base">@kristujayanti.com</span>
+          </div>
+          <div class="error-text text-red-500 text-sm mb-2" id="emailError"></div>
+          <button class="btn w-full bg-blue-600 text-white py-2 rounded-md hover:bg-blue-700 transition" onclick="showOTPCard()">Send OTP</button>
+        </div>
+      </div>
+
+      <!-- OTP Card -->
+      <div class="card w-full sm:max-w-md bg-white shadow-md p-6 sm:p-8 rounded-xl mt-6" id="otpCard" style="display: none;">
+        <div class="form-content text-center">
+          <h2 class="text-xl sm:text-2xl font-semibold mb-2">KJC PrintZone</h2>
+          <p class="text-sm sm:text-base mb-2">Log in</p>
+          <div class="otp-email text-sm sm:text-base mb-2 font-medium text-gray-700" id="otpEmail"></div>
+          <div class="otp-label-timer flex items-center justify-between mb-2">
+            <label class="text-sm sm:text-base font-medium">Enter OTP</label>
+            <div class="otp-timer text-sm sm:text-base text-blue-600 font-semibold" id="otpTimer">00:30</div>
+          </div>
+          <div class="otp-inputs grid grid-cols-6 gap-2 justify-center mb-3">
+            <input type="text" maxlength="1" class="border text-center py-2 rounded" oninput="filterOTP(this)" onkeyup="moveToNext(this, 0)">
+            <input type="text" maxlength="1" class="border text-center py-2 rounded" oninput="filterOTP(this)" onkeyup="moveToNext(this, 1)">
+            <input type="text" maxlength="1" class="border text-center py-2 rounded" oninput="filterOTP(this)" onkeyup="moveToNext(this, 2)">
+            <input type="text" maxlength="1" class="border text-center py-2 rounded" oninput="filterOTP(this)" onkeyup="moveToNext(this, 3)">
+            <input type="text" maxlength="1" class="border text-center py-2 rounded" oninput="filterOTP(this)" onkeyup="moveToNext(this, 4)">
+            <input type="text" maxlength="1" class="border text-center py-2 rounded" oninput="filterOTP(this)" onkeyup="moveToNext(this, 5)">
+          </div>
+          <div class="error-text text-red-500 text-sm mb-2" id="otpError"></div>
+          <div class="resend text-blue-500 text-sm cursor-pointer underline mb-4" onclick="resendOTP()">Re-send OTP</div>
+          <button class="btn w-full bg-green-600 text-white py-2 rounded-md hover:bg-green-700 transition" onclick="submitOTP()">Submit</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right Section -->
+    <div class="right-section w-full lg:w-1/2 flex justify-center items-center p-4 sm:p-8">
+      <img class="img-style max-w-full h-auto object-contain" src="user_photo.png" alt="Printer Illustration" />
+    </div>
+  </div>
+
+  <!-- Popup Message -->
+  <div class="popup success fixed bottom-6 left-1/2 transform -translate-x-1/2 bg-green-500 text-white px-6 py-3 rounded shadow-md z-50" id="popupSuccess" style="display: none;">
+    OTP has been sent Successfully!
+  </div>
+</body>
+</html>

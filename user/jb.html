@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Document Printing Request</title>
+  <link rel="stylesheet" href="text2.css" />
+  <script src="test2.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.12.313/pdf.min.js"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+<header class=" sticky top-0 z-50">
+    <h1>KJC PrintZone</h1>
+    <div class="jb">JB Xerox
+    <a href="select.html" class="home-icon" title="Go Home"><i class="fas fa-home"></i></a>
+    </div>
+</header>
+
+<div class="page">
+ 
+        <div >
+        <h2  >Document Printing Request Form</h2>
+        </div>
+ 
+ 
+
+        <div class="wrapper" >
+          <div class="illustration">
+          <img src="y2.png" alt="Illustration" />
+          </div>
+   
+    <div class="form-section" id="formContainer">
+        <div class="form-wrapper">
+            <div class="form-header" onclick="toggleForm(this)">
+            <h3>Print Request 1</h3>
+            <span class="toggle-icon"><i class="fas fa-chevron-down chevron-icon"></i></span>
+            </div>
+        
+            <div class="form-body active">
+                    <!-- Upload -->
+                <div class="upload-box">
+                  <label class="upload-title">Upload your File <span style="color: red;">*</span></label>
+
+                <!-- Upload Box -->
+                  <div class="upload-content" id="uploadContent1">
+                    <div class="upload-icon"><i class="fa-solid fa-cloud-arrow-up"></i></div>
+                      <div class="upload-text">
+                        <div class="upload-main-text">Select a file or drag and drop here</div>
+                        <div class="upload-subtext">PDF, JPG, PNG, DOC – Max 10MB</div>
+                      </div>
+                  <label class="upload-btn-outline">
+                  SELECT FILE
+                  <input type="file" id="fileUpload1" accept=".pdf,.jpg,.jpeg,.png,.doc,.docx" onchange="handleFileUpload(event, 1)" style="display: none;" /></label>
+                 </div>
+
+                         <!-- Preview shown after upload -->
+                <div class="file-preview" id="filePreview1" style="display: none;"></div>
+            </div>
+
+        <!-- Options -->
+        <div class="row">
+          <div class="group ">
+            <label>Paper Size <span style="color: red;">*</span></label>
+            <div class="options">
+              <label><input type="radio" name="paperSize1"> A4</label>
+              <label><input type="radio" name="paperSize1"> A3</label>
+            </div>
+          </div>
+          <div class="group">
+            <label>Color Mode <span style="color: red;">*</span></label>
+            <div class="options">
+              <label><input type="radio" name="colorMode1"> Black and White</label>
+              <label><input type="radio" name="colorMode1"> Color</label>
+            </div>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="group">
+            <label>Print Side <span style="color: red;">*</span></label>
+            <div class="options horizontal-options">
+              <label><input type="radio" name="printSide1"> Single</label>
+              <label><input type="radio" name="printSide1"> Double</label>
+            </div>
+          </div>
+          <div class="group">
+            <label>Orientation <span style="color: red;">*</span></label>
+            <div class="options horizontal-options">
+              <label><input type="radio" name="orientation1"> Portrait</label>
+              <label><input type="radio" name="orientation1"> Landscape</label>
+            </div>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="group">
+            <label>Page Range <span style="color: red;">*</span></label>
+            <div class="options  page-range-horizontal">
+              <label class="range-label">
+                <input type="radio" name="pageRange1"> All
+                <span class="page-hint" id="pageCountHint1">—</span>
+              </label>
+              <label class="range-label">
+                <input type="radio" name="pageRange1"> Custom
+                <input type="text" class="custom-page-input" placeholder="eg. 1-5, 4-8">
+              </label>
+            </div>
+          </div>
+
+          <div class="group">
+            <label>Number of Copies <span style="color: red;">*</span></label>
+            <div class="stepper">
+              <button type="button" class="step-btn" onclick="decrease(this)">−</button>
+              <input type="number" class="copyCount" min="1" value="1">
+              <button type="button" class="step-btn" onclick="increase(this)">+</button>
+            </div>
+          </div>
+
+          <div class="group">
+            <label>Binding Required <span style="color: red;">*</span></label>
+            <div class="options">
+              <label><input type="radio" name="binding1" value="yes" onchange="toggleBindingOptions(this, 1)"> Yes</label>
+              <label><input type="radio" name="binding1" value="no" onchange="toggleBindingOptions(this, 1)"> No</label>
+            </div>
+          </div>
+        </div>
+
+        <div class="binding-extra-1" style="display: none;">
+          <div class="row">
+            <div class="group">
+              <label>Binding Type <span style="color: red;">*</span></label>
+              <div class="options">
+                <label><input type="radio" name="bindingType1"> Spiral</label>
+                <label><input type="radio" name="bindingType1"> Hard</label>
+              </div>
+            </div>
+            <div class="group">
+              <label>Cover Page Color <span style="color: red;">*</span></label>
+              <div class="options">
+                <label><input type="radio" name="coverColor1"> Blue</label>
+                <label><input type="radio" name="coverColor1"> Gray</label>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="note">
+          <label>Additional Note</label>
+          <textarea rows="3" placeholder="I would like to change..."></textarea>
+        </div>
+        <!-- 👇 MOVE THIS INSIDE .form-body -->
+<div class="summary-wrapper">
+  <div class="total-amount-toggle" onclick="toggleSummary(this)">
+    <i class="fas fa-receipt"></i>
+    <span>Total Amount</span>
+    <i class="fas fa-chevron-down chevron-icon"></i>
+  </div>
+  <div class="bill-summary-box" style="display:none">
+    <h4><i class="fas fa-clipboard-list"></i> Bill Summary</h4>
+    <table>
+      <thead>
+        <tr>
+          <th>Print Details</th>
+          <th>Description</th>
+          <th>Price</th>
+        </tr>
+      </thead>
+      <tbody class="summary-details"></tbody>
+      <tfoot>
+        <tr>
+          <td colspan="2"><strong>Total Amount</strong></td>
+          <td><strong class="summary-total">₹0</strong></td>
+        </tr>
+      </tfoot>
+    </table>
+  </div>
+</div>
+      </div>
+    </div>
+
+     </div>
+
+  </div>
+</div>
+
+<!-- Buttons -->
+<div class="bottom-actions">
+  <button class="add-file-btn" onclick="addPrintRequestForm()">
+    <span class="plus-square"><i class="fas fa-plus"></i></span>
+    <span class="add-text">Add Another File</span>
+  </button>
+
+  <button class="print-btn">Print</button>
+</div>
+
+</body>
+</html>

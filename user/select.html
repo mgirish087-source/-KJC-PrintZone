@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Select Shop - KJC PrintZone</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+ 
+</head>
+<body class="bg-white font-['Segoe_UI']">
+
+  <!-- Header (only app title) -->
+  <header class="bg-[#023B8A] text-white p-6 sticky top-0 z-50">
+    <h1 class="text-[17px] font-[450]">KJC PrintZone</h1>
+  </header>
+
+  <!-- Main Container -->
+  <section class="flex flex-col lg:flex-row gap-10 justify-between ">
+
+    <!-- Left Panel -->
+    <div class="w-full lg:w-2/3">
+
+      <!-- Centered Title and Subtext -->
+      <div class="text-center mt-12">
+        <h2 class="text-3xl font-semibold text-[#023B8A]">Select Your Shop</h2>
+        <p class="text-[#023B8A] mt-2">Choose where you'd like to place your print order.</p>
+      </div>
+
+      <!-- Cards -->
+      <div class="flex flex-wrap justify-center gap-8 mt-12">
+
+        <!-- Card 1 -->
+        <div onclick="location.href='jb.html'" class="cursor-pointer transition-all duration-300 transform hover:-translate-y-1 bg-white border shadow-[0_4px_30px_rgba(75,143,250,0.3)] rounded-[32px] p-8 w-[250px] text-center">
+          <img src="s.png" alt="JB Xerox" class="w-[150px] h-[100px] object-contain mb-4 mx-auto" />
+          <h3 class="text-[18px] text-[#023B8A] font-semibold">JB Xerox</h3>
+          <p class="mt-4 text-orange-500 text-sm" id="jb-queue">5 Print Jobs in Queue</p>
+        </div>
+
+        <!-- Card 2 -->
+        <div onclick="location.href='xeroxshop.html'" class="cursor-pointer transition-all duration-300 transform hover:-translate-y-1 bg-white border shadow-[0_4px_30px_rgba(75,143,250,0.3)] rounded-[32px] p-8 w-[250px] text-center">
+          <img src="s1.png" alt="Xerox Shop" class="w-[150px] h-[100px] object-contain mb-4 mx-auto" />
+          <h3 class="text-[18px] text-[#023B8A] font-semibold">Xerox Shop</h3>
+          <p class="mt-4 text-red-500 text-sm" id="xerox-status">Closed</p>
+        </div>
+
+        <!-- Card 3 -->
+        <div onclick="location.href='xeroxshop.html'" class="cursor-pointer transition-all duration-300 transform hover:-translate-y-1 bg-white border shadow-[0_4px_30px_rgba(75,143,250,0.3)] rounded-[32px] p-8 w-[250px] text-center">
+          <img src="s1.png" alt="Xerox Shop" class="w-[150px] h-[100px] object-contain mb-4 mx-auto" />
+          <h3 class="text-[18px] text-[#023B8A] font-semibold">Xerox Shop</h3>
+          <p class="mt-4 text-red-500 text-sm" id="xerox-status">Closed</p>
+        </div>
+
+        <!-- Card 4 -->
+        <div onclick="location.href='xeroxshop.html'" class="cursor-pointer transition-all duration-300 transform hover:-translate-y-1 bg-white border shadow-[0_4px_30px_rgba(75,143,250,0.3)] rounded-[32px] p-8 w-[250px] text-center">
+          <img src="s1.png" alt="Xerox Shop" class="w-[150px] h-[100px] object-contain mb-4 mx-auto" />
+          <h3 class="text-[18px] text-[#023B8A] font-semibold">Xerox Shop</h3>
+          <p class="mt-4 text-red-500 text-sm" id="xerox-status">Closed</p>
+        </div>
+
+      </div>
+    </div>
+
+  <div class="w-full lg:w-[45%] h-[700px] bg-[#F7FAFF] flex justify-center items-center  py-30 lg:py-0">
+      <img src="y1.png" alt="Illustration" class="w-[100%] h-[100%] object-contain" />
+    </div>
+    <!-- Right Panel (Illustration) -->
+<!-- <div class="w-full lg:w-[40%] bg-[#F7FAFF] flex justify-center items-center px-4 py-10 lg:py-0">
+  <img src="y1.png" alt="Illustration"
+       class="max-w-full h-auto lg:max-h-[500px] object-contain" />
+</div> -->
+
+  </section>
+</body>
+</html>
