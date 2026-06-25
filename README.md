@@ -126,31 +126,33 @@ KJC-PrintZone/
 
 ### 🔐 User Login
 
-<img src="screenshots/login.png" width="900">
+<img src="user/screenshots/login.png" width="900">
 
 ### 👨‍🎓 User Dashboard / Shop Page
 
-<img src="screenshots/shop.png" width="900">
+<img src="user/screenshots/shop.png" width="900">
 
 ### 📄 Document Upload & Print Request
 
-<img src="screenshots/document.png" width="900">
+<img src="user/screenshots/document.png" width="900">
 
 ### 🖨️ Print Format Selection
 
-<img src="screenshots/printformat.png" width="900">
+
+<img src="user/screenshots/printformat.png" width="900">
 
 ### 🚪 Logout Page
 
-<img src="screenshots/logout.png" width="900">
+<img src="user/screenshots/logout.png" width="900">
 
 ### 👨‍💼 Admin Login
 
-<img src="screenshots/superlogin.png" width="900">
+
+<img src="user/screenshots/superlogin.png" width="900">
 
 ### 📊 Admin Dashboard
 
-<img src="screenshots/superadmin.png" width="900">
+<img src="user/screenshots/superadmin.png" width="900">
 
 
 ---
